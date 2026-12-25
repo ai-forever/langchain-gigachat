@@ -124,6 +124,9 @@ def gigachat_fix_schema(schema: Any, prev_key: str = "") -> Any:
         for k, v in schema.items():
             if k == "title":
                 continue
+            elif k == "few_shot_examples":
+                # Example values are user data, not JSON Schema.
+                obj_out[k] = copy.deepcopy(v)
             elif k == "allOf":
                 if len(v) != 1:
                     raise IncorrectSchemaException()
