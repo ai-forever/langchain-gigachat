@@ -296,3 +296,27 @@ def test_preformatted_tool_normalizes_without_mutating_input() -> None:
         "properties": {},
     }
     assert tool == original
+
+
+def test_few_shot_examples_keep_title_param() -> None:
+    """Example values are user data, so ``title`` must not be removed."""
+    examples = [
+        {
+            "request": "Add War and Peace by Tolstoy",
+            "params": {"title": "War and Peace", "author": "Tolstoy"},
+        }
+    ]
+    function = {
+        "name": "add_book",
+        "description": "Add a book",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "title": {"type": "string"},
+                "author": {"type": "string"},
+            },
+        },
+        "few_shot_examples": examples,
+    }
+    result = convert_to_gigachat_function(function)
+    assert result["few_shot_examples"] == examples
